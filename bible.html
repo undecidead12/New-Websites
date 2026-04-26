@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bible Verse Design</title>
+    <style>
+        body {
+            background: #2c3e2f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Georgia', serif;
+        }
+        .verse-card {
+            background: #fdf5e6;
+            border-radius: 20px;
+            padding: 40px;
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid #d4af37;
+        }
+        .verse-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #3b2b1f;
+        }
+        .verse-ref {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #8b5a2b;
+        }
+        button {
+            margin-top: 20px;
+            background: #d4af37;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="verse-card">
+        <h2>📖 Verse of the Day</h2>
+        <div class="verse-text" id="verseText">For God so loved the world...</div>
+        <div class="verse-ref" id="verseRef">John 3:16</div>
+        <button id="newVerseBtn">New Verse</button>
+    </div>
+    <script>
+        const verses = [
+            { text: "I can do all things through Christ who strengthens me.", ref: "Philippians 4:13" },
+            { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
+            { text: "Trust in the Lord with all your heart...", ref: "Proverbs 3:5" },
+            { text: "Be strong and courageous. Do not be afraid...", ref: "Joshua 1:9" }
+        ];
+        const verseText = document.getElementById('verseText');
+        const verseRef = document.getElementById('verseRef');
+        const btn = document.getElementById('newVerseBtn');
+
+        function showRandomVerse() {
+            const randomIndex = Math.floor(Math.random() * verses.length);
+            verseText.textContent = verses[randomIndex].text;
+            verseRef.textContent = verses[randomIndex].ref;
+        }
+        btn.addEventListener('click', showRandomVerse);
+        showRandomVerse(); // initial
+    </script>
+</body>
+</html>

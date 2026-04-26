@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bucket List Banner</title>
+    <style>
+        .banner { background: #f0f0f0; padding: 20px; text-align: center; }
+        ul { list-style-type: disc; margin: 20px; }
+        button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <h1>✨ My Lifetime Bucket List ✨</h1>
+        <input type="text" id="newItem" placeholder="Add a dream...">
+        <button id="addBtn">➕ Add</button>
+        <button id="fontBtn">🔤 Change Font</button>
+        <button id="boldBtn">💪 Make Bold</button>
+        <ul id="bucketList">
+            <li>Travel to Japan</li>
+            <li>Learn to play guitar</li>
+        </ul>
+    </div>
+    <script>
+        // DOM elements
+        const list = document.getElementById('bucketList');
+        const input = document.getElementById('newItem');
+        const addBtn = document.getElementById('addBtn');
+        const fontBtn = document.getElementById('fontBtn');
+        const boldBtn = document.getElementById('boldBtn');
+
+        // Add new item
+        addBtn.addEventListener('click', () => {
+            const text = input.value.trim();
+            if (text !== '') {
+                const li = document.createElement('li');
+                li.textContent = text;
+                list.appendChild(li);
+                input.value = '';
+            }
+        });
+
+        // Change font family (cycle or set to a specific font)
+        let fonts = ['Arial', 'Georgia', 'Courier New', 'Verdana'];
+        let fontIndex = 0;
+        fontBtn.addEventListener('click', () => {
+            fontIndex = (fontIndex + 1) % fonts.length;
+            const items = document.querySelectorAll('#bucketList li');
+            items.forEach(li => li.style.fontFamily = fonts[fontIndex]);
+        });
+
+        // Make bold / toggle bold
+        let isBold = false;
+        boldBtn.addEventListener('click', () => {
+            const items = document.querySelectorAll('#bucketList li');
+            items.forEach(li => {
+                if (isBold) li.style.fontWeight = 'normal';
+                else li.style.fontWeight = 'bold';
+            });
+            isBold = !isBold;
+        });
+    </script>
+</body>
+</html>
